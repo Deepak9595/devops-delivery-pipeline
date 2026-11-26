@@ -10,12 +10,12 @@ terraform {
 
   # Day 4: remove the leading # from the next 6 lines, set your bucket name,
   # then run: terraform init -migrate-state
-  # backend "s3" {
-  #   bucket       = "YOUR-UNIQUE-BUCKET-NAME"
-  #   key          = "iac-project/terraform.tfstate"
-  #   region       = "us-east-1"
-  #   use_lockfile = true
-  # }
+  backend "s3" {
+    bucket       = "iac-tfstate-466558794872"
+    key          = "iac-project/terraform.tfstate"
+    region       = "ap-southeast-2"
+    use_lockfile = true
+  }
 }
 
 provider "aws" {
