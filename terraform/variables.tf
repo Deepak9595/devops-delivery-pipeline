@@ -23,8 +23,8 @@ variable "public_key_path" {
   default = "~/.ssh/iac-project-key.pub"
 }
 
-variable "db_password" {
-  description = "Set with the TF_VAR_db_password environment variable"
-  type        = string
-  sensitive   = true
+
+variable "k3s_instance_type" {
+  type    = string
+  default = "t3.medium"
 }
