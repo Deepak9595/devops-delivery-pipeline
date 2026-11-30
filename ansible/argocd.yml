@@ -1,0 +1,15 @@
+---
+- name: Install Argo CD
+  hosts: k3s
+  become: true
+  environment:
+    KUBECONFIG: /etc/rancher/k3s/k3s.yaml
+  tasks:
+    - name: Create argocd namespace
+      shell: /usr/local/bin/k3s kubectl create namespace argocd --dry-run=client -o yaml | /usr/local/bin/k3s kubectl apply -f -
+      changed_when: false
+    - name: Install Argo CD
+      command: /usr/local/bin/k3s kubectl apply -n argocd --server-side --force-conflicts -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml
+    - name: Wait for the Argo CD server
+      command: /usr/local/bin/k3s kubectl rollout status deployment/argocd-server -n argocd --timeout=300s
+      changed_when: false
