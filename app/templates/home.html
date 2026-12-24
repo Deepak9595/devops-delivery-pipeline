@@ -1,0 +1,13 @@
+<!doctype html>
+<html>
+<head><title>Apex Moto Gear</title></head>
+<body>
+<h1>Apex Moto Gear</h1>
+<p>Version: {{ version }}</p>
+<ul>
+{% for p in products %}
+<li>{{ p.name }} - ${{ p.price }}</li>
+{% endfor %}
+</ul>
+</body>
+</html>
