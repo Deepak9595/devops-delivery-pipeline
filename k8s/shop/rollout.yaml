@@ -30,9 +30,9 @@ spec:
           image: ghcr.io/deepak9595/apex-moto-gear:741af833c55dd0da46f2253108251ec107e52927
           env:
             - name: APP_VERSION
-              value: "v3"
+              value: "v2"
             - name: BROKEN
-              value: "1"
+              value: "0"
           ports:
             - containerPort: 5000
           readinessProbe:
