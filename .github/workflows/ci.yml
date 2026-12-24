@@ -14,7 +14,7 @@ jobs:
       - name: Build image
         run: docker build -t ghcr.io/deepak9595/apex-moto-gear:${{ github.sha }} app
       - name: Trivy scan
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: ghcr.io/deepak9595/apex-moto-gear:${{ github.sha }}
           severity: HIGH,CRITICAL
