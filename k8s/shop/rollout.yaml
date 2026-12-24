@@ -1,0 +1,43 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Rollout
+metadata:
+  name: shop
+spec:
+  replicas: 4
+  selector:
+    matchLabels:
+      app: shop
+  strategy:
+    canary:
+      stableService: shop
+      canaryService: shop-canary
+      steps:
+        - setWeight: 25
+        - analysis:
+            templates:
+              - templateName: shop-check
+        - setWeight: 50
+        - pause:
+            duration: 20s
+        - setWeight: 100
+  template:
+    metadata:
+      labels:
+        app: shop
+    spec:
+      containers:
+        - name: shop
+          image: ghcr.io/deepak9595/apex-moto-gear:741af833c55dd0da46f2253108251ec107e52927
+          env:
+            - name: APP_VERSION
+              value: "v2"
+            - name: BROKEN
+              value: "0"
+          ports:
+            - containerPort: 5000
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 5000
+            initialDelaySeconds: 3
+            periodSeconds: 5
