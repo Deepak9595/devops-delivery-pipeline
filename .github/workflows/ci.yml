@@ -2,7 +2,7 @@ name: CI
 on:
   push:
     branches: [main]
-    paths: ["app/**"]
+    paths: ["app/**", ".github/workflows/ci.yml"]
 permissions:
   contents: read
   packages: write
