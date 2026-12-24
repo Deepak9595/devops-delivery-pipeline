@@ -3,6 +3,7 @@ from flask import Flask, render_template
 
 app = Flask(__name__)
 VERSION = os.environ.get("APP_VERSION", "v1")
+BROKEN = os.environ.get("BROKEN", "0") == "1"
 
 PRODUCTS = [
     {"name": "Apex Carbon Helmet", "price": 289},
@@ -14,6 +15,8 @@ PRODUCTS = [
 
 @app.route("/")
 def home():
+    if BROKEN:
+        return "Internal error", 500
     return render_template("home.html", products=PRODUCTS, version=VERSION)
 
 
